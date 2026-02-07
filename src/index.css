@@ -1,0 +1,791 @@
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #F5E4D7; 
+  color: #2F3E35; 
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  color: #73877B; 
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+
+.layout {
+  display: flex;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+
+.sidebar {
+  width: 260px;
+  background-color: #73877B; 
+  color: #F5E4D7; 
+  flex-shrink: 0;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 10px rgba(115, 135, 123, 0.1);
+}
+
+.sidebar h2 {
+  color: #E5D1D0; 
+  margin-bottom: 40px;
+  font-size: 1.8rem;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.nav-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.nav-item {
+  padding: 15px 20px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  color: #E5D1D0; 
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  font-size: 1.05rem;
+}
+
+.nav-item:hover {
+  background-color: rgba(131, 151, 136, 0.2); 
+  color: #FFFFFF;
+  transform: translateX(5px);
+}
+
+.nav-item.active {
+  background-color: #839788; 
+  color: #FFFFFF; 
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.content-area {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  background-color: #F5E4D7; 
+  overflow-y: auto;
+}
+
+.header {
+  background-color: #FFFFFF; 
+  padding: 20px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 15px rgba(115, 135, 123, 0.05);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.btn-menu {
+  background-color: transparent;
+  color: #73877B; 
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.btn-menu:hover {
+  background-color: #839788; 
+  color: #FFFFFF;
+  transform: rotate(90deg);
+}
+
+.user-info span {
+  font-weight: 700;
+  color: #73877B;
+  font-size: 1.1rem;
+}
+
+.main-content {
+  padding: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.main-content h2 {
+  margin-bottom: 25px;
+  font-size: 1.5rem;
+  color: #73877B;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.card {
+  background-color: #FFFFFF;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(115, 135, 123, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border-bottom: 4px solid #839788; 
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 25px rgba(115, 135, 123, 0.1);
+}
+
+.card h3 {
+  color: #BDBBB6; 
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 15px;
+}
+
+.card-value {
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #73877B; 
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.page-header h2 {
+  color: #73877B;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.btn-add {
+  background-color: #73877B; 
+  color: #F5E4D7; 
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(115, 135, 123, 0.3);
+}
+
+.btn-add:hover {
+  background-color: #839788;
+  transform: translateY(-2px);
+}
+.btn-cancel {
+  background-color: #BDBBB6; 
+  color: #FFFFFF; 
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0,0,0, 0.1);
+}
+
+.btn-cancel:hover {
+  background-color: #A4A29E;
+  transform: translateY(-2px);
+}
+
+.table-container {
+    background-color: #FFFFFF;
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(115, 135, 123, 0.05);
+    overflow: hidden;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table thead {
+  background-color: #839788; 
+}
+
+.table th {
+  padding: 18px 25px;
+  color: #FFFFFF; 
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.table td {
+  padding: 20px 25px;
+  border-bottom: 1px solid #E5D1D0; 
+  color: #2F3E35;
+}
+
+.table tr:last-child td {
+  border-bottom: none;
+}
+
+.table tr:hover {
+  background-color: #FAF9F6;
+}
+
+.badg {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-block;
+  letter-spacing: 0.5px;
+}
+
+.badg.active {
+  background-color: #D4E6D9; 
+  color: #276749;
+}
+
+.badg.inactive {
+  background-color: #FADBD8; 
+  color: #922B21;
+}
+
+.badg.pending {
+  background-color: #FDF2E9; 
+  color: #9C4221;
+}
+
+.btn-edit {
+  background-color: #E8F0EA;
+  color: #73877B;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 8px;
+}
+
+.btn-edit:hover {
+  background-color: #839788;
+  color: #FFFFFF;
+}
+
+.btn-delete {
+  background-color: #F9EBEA;
+  color: #C0392B;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.btn-delete:hover {
+  background-color: #E6B0AA;
+  color: #922B21;
+}
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #F5E4D7; 
+}
+
+.login-card {
+  background-color: #FFFFFF;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 15px 35px rgba(115, 135, 123, 0.1);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  border-top: 6px solid #73877B; 
+}
+
+.login-header h1 {
+  color: #73877B;
+  font-size: 1.8rem;
+  margin-bottom: 10px;
+}
+
+.login-header p {
+  color: #BDBBB6;
+  margin-bottom: 30px;
+  font-size: 0.95rem;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #73877B;
+  font-size: 0.9rem;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #BDBBB6; 
+  border-radius: 10px;
+  font-size: 1rem;
+  background-color: #FFFFFF;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #839788; 
+  box-shadow: 0 0 0 4px rgba(131, 151, 136, 0.2);
+}
+
+.form-actions {
+  text-align: right;
+  margin-bottom: 25px;
+}
+
+.forgot-link {
+  color: #839788;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+.forgot-link:hover {
+  color: #73877B;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background-color: #73877B; 
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+  background-color: #839788;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(115, 135, 123, 0.2);
+}
+
+.login-footer {
+  margin-top: 30px;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+.error-message {
+    color: #cd0f0f;
+}
+
+
+.model-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(115, 135, 123, 0.5); 
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+}
+
+.model {
+  background-color: #FFFFFF;
+  color: #73877B;
+  padding: 30px;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 10px 40px rgba(115, 135, 123, 0.2);
+  position: relative;
+  animation: fadeIn 0.3s ease-in-out;
+  border-top: 6px solid #73877B;
+}
+
+.model h3 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 1.6rem;
+  color: #73877B;
+  border-bottom: 2px solid #E5D1D0;
+  padding-bottom: 15px;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #73877B;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #BDBBB6;
+  background-color: #FFFFFF;
+  color: #2F3E35;
+  border-radius: 10px;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #839788;
+  box-shadow: 0 0 0 4px rgba(131, 151, 136, 0.2);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.form-actions button[type="submit"] {
+  background-color: #73877B;
+  color: #FFFFFF;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.form-actions button[type="button"] {
+  background-color: #BDBBB6;
+  color: #FFFFFF;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.form-actions button:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+.form-group select {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #BDBBB6; 
+  background-color: #FFFFFF; 
+  color: #73877B; 
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s ease;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+}
+
+.form-group select:focus {
+  border-color: #839788;
+  box-shadow: 0 0 0 4px rgba(131, 151, 136, 0.2);
+}
+
+.form-group select option {
+  color: #73877B;
+  background-color: #FFFFFF;
+  padding: 10px;
+}
+
+/* =========================================
+   🌦️ تنسيق تطبيق الطقس (Weather API Styles)
+   ========================================= */
+
+/* 1. الحاوية الرئيسية للطقس */
+.weather-container {
+  max-width: 500px;         /* عرض مناسب */
+  margin: 40px auto;        /* توسيط العنصر */
+  padding: 30px;
+  background-color: #FFFFFF; /* ✅ خلفية بيضاء نظيفة بدلاً من الداكن */
+  color: #73877B;           /* ✅ النص أخضر غامق */
+  border-radius: 20px;      /* حواف ناعمة جداً */
+  box-shadow: 0 10px 30px rgba(115, 135, 123, 0.15); /* ✅ ظل ناعم ملون */
+  text-align: center;
+  border-top: 6px solid #73877B; /* ✅ لمسة جمالية علوية */
+}
+
+.weather-container h2 {
+  margin-bottom: 25px;
+  font-size: 1.8rem;
+  color: #73877B; /* ✅ العنوان بالأخضر الغامق */
+  font-weight: 800;
+}
+
+/* 2. تنسيق صندوق البحث */
+.search-box {
+  position: relative; 
+  margin-bottom: 25px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 2px solid #BDBBB6; /* ✅ حدود رمادية دافئة */
+  background-color: #FAF9F6; /* ✅ خلفية فاتحة جداً */
+  color: #2F3E35;            /* ✅ نص الكتابة زيتي غامق */
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+  border-color: #839788; /* ✅ عند الكتابة يصير أخضر فاتح */
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(131, 151, 136, 0.2);
+}
+
+.search-box input::placeholder {
+  color: #BDBBB6;
+}
+
+/* 3. تنسيق القائمة المنسدلة (الاقتراحات) */
+.suggestions-list {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  width: 100%;
+  background-color: #FFFFFF; /* ✅ القائمة بيضاء */
+  border: 1px solid #E5D1D0; /* ✅ حدود وردي باهت */
+  border-radius: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  z-index: 100;
+  max-height: 200px;
+  overflow-y: auto;
+  box-shadow: 0 10px 25px rgba(115, 135, 123, 0.15); /* ظل ناعم */
+}
+
+.suggestions-list li {
+  padding: 12px 20px;
+  cursor: pointer;
+  border-bottom: 1px solid #FAF9F6;
+  text-align: left;
+  color: #73877B;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.suggestions-list li:hover {
+  background-color: #E8F0EA; /* ✅ خلفية خضراء فاتحة جداً عند الهوفر */
+  color: #2F3E35;
+}
+
+.suggestions-list li:last-child {
+  border-bottom: none;
+}
+
+/* 4. تنسيق بطاقة النتيجة (عرض الطقس) */
+.weather-card {
+  margin-top: 25px;
+  padding: 25px;
+  /* ✅ التدرج اللوني الجديد: أخضر غامق إلى أخضر فاتح */
+  background: linear-gradient(135deg, #73877B, #839788); 
+  border-radius: 16px;
+  color: #FFFFFF; /* النص أبيض ليظهر على الخلفية الغامقة */
+  animation: fadeIn 0.5s ease-in-out;
+  box-shadow: 0 8px 20px rgba(115, 135, 123, 0.3);
+}
+
+.weather-card h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 10px;
+  color: #F5E4D7; /* ✅ عنوان المدينة باللون البيج الخوخي */
+}
+
+.weather-card p {
+  font-size: 1.1rem;
+  margin: 10px 0;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between; /* ترتيب العناصر بشكل جميل */
+  padding: 0 10px;
+}
+
+/* حركة بسيطة للظهور */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================
+   🌦️ Weather API Styles (Sage & Pastels)
+   ========================================= */
+
+/* الحاوية الرئيسية */
+.weather-container {
+  max-width: 450px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #FFFFFF; /* بطاقة بيضاء نظيفة */
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(115, 135, 123, 0.15); /* ظل ناعم */
+  text-align: center;
+  border-top: 6px solid #73877B; /* لمسة خضراء من الأعلى */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.weather-container h2 {
+  margin-bottom: 25px;
+  font-size: 1.6rem;
+  color: #73877B; /* العنوان بالأخضر الغامق */
+  font-weight: 800;
+}
+
+/* صندوق البحث */
+.search-box {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  width: 90%;
+  padding: 14px 20px;
+  border-radius: 12px;
+  border: 2px solid #BDBBB6; /* حدود رمادية دافئة */
+  background-color: #FAF9F6; /* خلفية فاتحة جداً */
+  color: #2F3E35;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+  border-color: #839788; /* عند الكتابة يصير أخضر فاتح */
+  background-color: #FFFFFF;
+  box-shadow: 0 0 0 4px rgba(131, 151, 136, 0.2);
+}
+
+/* قائمة الاقتراحات (Dropdown) */
+.suggestions-list {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  width: 100%;
+  background-color: #FFFFFF;
+  border: 1px solid #E5D1D0;
+  border-radius: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  z-index: 100;
+  max-height: 200px;
+  overflow-y: auto;
+  box-shadow: 0 10px 25px rgba(115, 135, 123, 0.15);
+}
+
+.suggestions-list li {
+  padding: 12px 20px;
+  cursor: pointer;
+  border-bottom: 1px solid #FAF9F6;
+  text-align: left;
+  color: #73877B;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.suggestions-list li:hover {
+  background-color: #E8F0EA; /* هوفر أخضر فاتح جداً */
+  color: #2F3E35;
+}
+
+/* بطاقة الطقس (النتيجة) */
+.weather-card {
+  margin-top: 25px;
+  padding: 25px;
+  /* تدرج لوني فخم من الأخضر الغامق للفاتح */
+  background: linear-gradient(135deg, #73877B, #839788);
+  border-radius: 16px;
+  color: #FFFFFF;
+  animation: fadeIn 0.5s ease-in-out;
+  box-shadow: 0 8px 20px rgba(115, 135, 123, 0.3);
+}
+
+.weather-card h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  font-size: 1.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+  padding-bottom: 10px;
+  color: #F5E4D7; /* اسم المدينة باللون البيج */
+}
+
+.weather-info p {
+  font-size: 1.1rem;
+  margin: 10px 0;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+.weather-info span {
+  font-weight: 700;
+  color: #FFF;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
